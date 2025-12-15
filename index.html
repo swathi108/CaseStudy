@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <h2>CRM Dashboard</h2>
+  <div>
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat blue">
+    <h4>Total Leads</h4>
+    <p id="totalLeads">0</p>
+  </div>
+  <div class="stat yellow" onclick="toggleChart()">
+    <h4>New</h4>
+    <p id="newCount">0</p>
+  </div>
+  <div class="stat orange" onclick="toggleChart()">
+    <h4>Contacted</h4>
+    <p id="contactedCount">0</p>
+  </div>
+  <div class="stat green" onclick="toggleChart()">
+    <h4>Converted</h4>
+    <p id="convertedCount">0</p>
+  </div>
+</div>
+
+<!-- BAR CHART (HIDDEN INITIALLY) -->
+<div class="chart-section" id="chartBox" style="display:none;">
+  <h3>Lead Status Bar Chart</h3>
+  <canvas id="leadChart"></canvas>
+</div>
+
+<!-- ADD LEAD -->
+<div class="form-section">
+  <input id="name" placeholder="Lead Name">
+  <input id="email" placeholder="Lead Email">
+  <select id="status">
+    <option value="new">New</option>
+    <option value="contacted">Contacted</option>
+    <option value="converted">Converted</option>
+  </select>
+  <button onclick="addLead()">Add Lead</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+  <input id="search" placeholder="Search leads..." onkeyup="searchLeads()">
+</div>
+
+<!-- LEAD LIST -->
+<div id="leadList"></div>
+
+<!-- EDIT MODAL -->
+<!-- UPDATED EDIT MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <span class="edit-icon">✏️</span>
+      <h3>Edit Lead Details</h3>
+    </div>
+
+    <div class="modal-body">
+      <label>Lead Name</label>
+      <input id="editName" placeholder="Enter lead name">
+
+      <label>Email Address</label>
+      <input id="editEmail" placeholder="Enter email">
+
+      <label>Status</label>
+      <select id="editStatus">
+        <option value="new">🆕 New</option>
+        <option value="contacted">📞 Contacted</option>
+        <option value="converted">✅ Converted</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="save-btn" onclick="saveEdit()">💾 Save Changes</button>
+      <button class="cancel-btn" onclick="closeModal()">✖ Cancel</button>
+    </div>
+
+  </div>
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
